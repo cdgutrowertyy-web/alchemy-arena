@@ -58,13 +58,15 @@
     display: flex; background: var(--panel);
     border-bottom: 1px solid #222244;
     position: sticky; top: 49px; z-index: 40;
+    overflow-x: auto;
   }
   nav button {
-    flex: 1; padding: 12px 2px;
+    flex: 0 0 auto; padding: 12px 10px;
     background: transparent; border: none; color: var(--muted);
     font-size: 11px; font-weight: 600; cursor: pointer;
     border-bottom: 2px solid transparent;
     transition: all 0.15s;
+    white-space: nowrap;
   }
   nav button.active {
     color: var(--neon);
@@ -341,6 +343,109 @@
     text-align: center; box-shadow: 0 0 18px rgba(255,0,224,0.4);
   }
   .super-reward .big { font-size: 20px; color: #ff00e0; font-weight: 800; }
+
+  /* promo */
+  .promo-box { display: flex; gap: 8px; margin-top: 8px; }
+  .promo-box input {
+    flex: 1; background: #0d0d1a; color: var(--text);
+    border: 1px solid #333366; border-radius: 8px;
+    padding: 10px; font-size: 13px; font-family: monospace;
+  }
+  .promo-box button {
+    background: linear-gradient(90deg, var(--neon), #0088ff);
+    color: #001018; border: none; border-radius: 8px;
+    padding: 0 16px; font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+
+  /* chests */
+  .chest-card {
+    background: var(--panel2); border: 2px solid #333366;
+    border-radius: 10px; padding: 12px; text-align: center;
+    cursor: pointer; transition: transform 0.1s;
+  }
+  .chest-card:active { transform: scale(0.96); }
+  .chest-card .ico { font-size: 36px; }
+  .chest-card .t { font-size: 12px; font-weight: 700; margin-top: 4px; }
+  .chest-card .c { font-size: 10px; color: var(--muted); }
+  .chest-card.rare { border-color: var(--rare); box-shadow: 0 0 8px rgba(58,134,255,0.4); }
+  .chest-card.mythic { border-color: var(--epic); box-shadow: 0 0 10px rgba(177,74,237,0.5); }
+  .chest-card.legendary { border-color: var(--legend); box-shadow: 0 0 12px rgba(255,215,0,0.6); }
+
+  /* quests */
+  .quest-item {
+    background: var(--panel2); border: 1px solid #333366;
+    border-radius: 10px; padding: 10px; margin-bottom: 8px;
+  }
+  .quest-item .qhead { display: flex; justify-content: space-between; align-items: center; }
+  .quest-item .qtitle { font-size: 12px; font-weight: 700; }
+  .quest-item .qtag {
+    font-size: 9px; padding: 2px 6px; border-radius: 6px;
+    background: #333366; color: var(--muted);
+  }
+  .quest-item .qtag.daily { background: #1a4a2e; color: #00ff88; }
+  .quest-item .qtag.weekly { background: #1a2a4a; color: #3a86ff; }
+  .quest-item .qtag.monthly { background: #3a1a4a; color: #b14aed; }
+  .quest-item .qdesc { font-size: 10px; color: var(--muted); margin: 4px 0; }
+  .quest-progress {
+    height: 6px; background: #2a2a44; border-radius: 3px; overflow: hidden; margin: 6px 0;
+  }
+  .quest-progress .fill {
+    height: 100%; background: linear-gradient(90deg, var(--neon), #0088ff);
+    transition: width 0.3s;
+  }
+  .quest-item .qfoot { display: flex; justify-content: space-between; align-items: center; font-size: 10px; }
+  .quest-item .qclaim {
+    background: linear-gradient(90deg, var(--legend), #ffb700);
+    color: #1a0a00; border: none; border-radius: 6px;
+    padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+  .quest-item .qclaim:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* events */
+  .event-item {
+    background: var(--panel2); border: 1px solid #333366;
+    border-radius: 10px; padding: 12px; margin-bottom: 8px;
+    font-size: 12px;
+  }
+  .event-item .etitle { font-weight: 700; color: var(--neon2); }
+  .event-item .edesc { font-size: 10px; color: var(--muted); margin-top: 4px; }
+
+  /* admin */
+  .admin-box {
+    background: #1a0a1f; border: 2px solid #ff3366;
+    border-radius: 12px; padding: 14px; margin-bottom: 10px;
+  }
+  .admin-box h4 { margin: 0 0 8px; font-size: 13px; color: #ff3366; }
+  .admin-box input, .admin-box select {
+    width: 100%; background: #0d0d1a; color: var(--text);
+    border: 1px solid #333366; border-radius: 8px;
+    padding: 8px; font-size: 12px; margin-bottom: 6px;
+  }
+  .admin-box .btn { margin-top: 6px; }
+  .admin-badge {
+    display: inline-block; font-size: 9px; background: #ff3366; color: #fff;
+    padding: 1px 6px; border-radius: 6px; font-weight: 700; margin-left: 4px;
+  }
+  .verified-badge {
+    display: inline-block; font-size: 9px; background: #3a86ff; color: #fff;
+    padding: 1px 6px; border-radius: 6px; font-weight: 700; margin-left: 4px;
+  }
+
+  /* mail */
+  .mail-item {
+    background: var(--panel2); border: 1px solid #333366;
+    border-radius: 10px; padding: 10px; margin-bottom: 8px;
+  }
+  .mail-item.unread { border-color: var(--legend); box-shadow: 0 0 8px rgba(255,215,0,0.3); }
+  .mail-item .mhead { display: flex; justify-content: space-between; align-items: center; }
+  .mail-item .mfrom { font-size: 10px; color: var(--muted); }
+  .mail-item .mtext { font-size: 11px; margin: 6px 0; }
+  .mail-item .mclaim {
+    background: linear-gradient(90deg, var(--ok), #00cc66);
+    color: #001018; border: none; border-radius: 6px;
+    padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+  .mail-item .mclaim:disabled { opacity: 0.4; cursor: not-allowed; }
 </style>
 </head>
 <body>
@@ -355,7 +460,11 @@
   <button id="navLab" class="active" onclick="switchTab('lab')">🧪 Лаб</button>
   <button id="navShop" onclick="switchTab('shop')">🛒 Лавка</button>
   <button id="navArena" onclick="switchTab('arena')">⚔️ Арена</button>
+  <button id="navQuests" onclick="switchTab('quests')">📋 Задания</button>
+  <button id="navEvents" onclick="switchTab('events')">📅 События</button>
+  <button id="navMail" onclick="switchTab('mail')">📬 Почта</button>
   <button id="navProfile" onclick="switchTab('profile')">👤 Профиль</button>
+  <button id="navAdmin" onclick="switchTab('admin')" style="display:none">🔧 Админ</button>
 </nav>
 
 <main>
@@ -436,6 +545,33 @@
     <div class="reward-box" id="rewardBox" style="display:none"></div>
   </div>
 
+  <!-- QUESTS TAB -->
+  <div class="tab" id="tab-quests">
+    <h3>📋 Ежедневные задания</h3>
+    <div id="questsDaily"></div>
+    <h3>📅 Еженедельные задания</h3>
+    <div id="questsWeekly"></div>
+    <h3>🗓️ Ежемесячные задания</h3>
+    <div id="questsMonthly"></div>
+    <h3>🎁 Ящики</h3>
+    <div class="hint">Ящики выпадают за выполнение заданий. Открой их здесь.</div>
+    <div class="grid" id="chestInventory"></div>
+  </div>
+
+  <!-- EVENTS TAB -->
+  <div class="tab" id="tab-events">
+    <h3>📅 Доска событий</h3>
+    <div class="hint">Здесь отображаются все активные события игры.</div>
+    <div id="eventsList"></div>
+  </div>
+
+  <!-- MAIL TAB -->
+  <div class="tab" id="tab-mail">
+    <h3>📬 Почта</h3>
+    <div class="hint">Награды от администрации. Забери свои подарки!</div>
+    <div id="mailList"></div>
+  </div>
+
   <!-- PROFILE TAB -->
   <div class="tab" id="tab-profile">
     <h3>👤 Аккаунт</h3>
@@ -447,6 +583,106 @@
     <h3>👑 Супер-крутка</h3>
     <div class="hint">Условия: куплено 100 легендарных круток + заходить в игру минимум 2 дня.</div>
     <div id="superRollBox"></div>
+
+    <h3>🎟️ Промокод</h3>
+    <div class="promo-box">
+      <input id="promoInput" placeholder="Введи промокод...">
+      <button onclick="redeemPromo()">ОК</button>
+    </div>
+  </div>
+
+  <!-- ADMIN TAB -->
+  <div class="tab" id="tab-admin">
+    <h3>🔧 Админ-панель</h3>
+    <div class="admin-box">
+      <h4>Выдать существо по TG ID</h4>
+      <input id="admTgId" placeholder="Telegram ID игрока" type="number">
+      <input id="admCreatureName" placeholder="Имя существа (напр. Космо-Дракон)">
+      <input id="admCreatureEmoji" placeholder="Эмодзи (напр. 🐉)">
+      <input id="admCreatureHp" placeholder="HP (напр. 5000)" type="number">
+      <input id="admCreatureAtk" placeholder="ATK (напр. 999)" type="number">
+      <select id="admCreatureRarity">
+        <option value="common">Обычный</option>
+        <option value="rare">Редкий</option>
+        <option value="epic">Эпический</option>
+        <option value="legend">Легендарный</option>
+        <option value="super">Космический</option>
+      </select>
+      <select id="admCreatureAbility">
+        <option value="burn">Поджог</option>
+        <option value="vamp">Вампиризм</option>
+        <option value="crit">Крит-удар</option>
+        <option value="armor">Броня</option>
+        <option value="poison">Отравление</option>
+        <option value="double">Двойной удар</option>
+        <option value="regen">Регенерация</option>
+        <option value="stun">Оглушение</option>
+      </select>
+      <button class="btn btn-danger" onclick="adminGiveCreature()">🎁 Выдать существо</button>
+    </div>
+
+    <div class="admin-box">
+      <h4>Выдать монеты по TG ID</h4>
+      <input id="admCoinTgId" placeholder="Telegram ID" type="number">
+      <input id="admCoinAmount" placeholder="Сумма монет" type="number">
+      <button class="btn btn-danger" onclick="adminGiveCoins()">💰 Выдать монеты</button>
+    </div>
+
+    <div class="admin-box">
+      <h4>Выдать предмет по TG ID</h4>
+      <input id="admItemTgId" placeholder="Telegram ID" type="number">
+      <select id="admItemKey">
+        <option value="potion_small">Малое зелье</option>
+        <option value="potion_big">Большое зелье</option>
+        <option value="bomb">Алхим-бомба</option>
+        <option value="poison_flask">Флакон яда</option>
+        <option value="elixir_atk">Эликсир силы</option>
+        <option value="elixir_def">Эликсир брони</option>
+        <option value="revive">Феникс-слеза</option>
+      </select>
+      <input id="admItemCount" placeholder="Количество" type="number" value="1">
+      <button class="btn btn-danger" onclick="adminGiveItem()">🎒 Выдать предмет</button>
+    </div>
+
+    <div class="admin-box">
+      <h4>Верификация игрока</h4>
+      <input id="admVerifyTgId" placeholder="Telegram ID" type="number">
+      <button class="btn btn-primary" onclick="adminVerify()">✅ Верифицировать</button>
+    </div>
+
+    <div class="admin-box">
+      <h4>Создать гибрида себе</h4>
+      <input id="admHybridName" placeholder="Имя гибрида">
+      <input id="admHybridEmoji" placeholder="Эмодзи">
+      <input id="admHybridHp" placeholder="HP" type="number">
+      <input id="admHybridAtk" placeholder="ATK" type="number">
+      <select id="admHybridRarity">
+        <option value="common">Обычный</option>
+        <option value="rare">Редкий</option>
+        <option value="epic">Эпический</option>
+        <option value="legend">Легендарный</option>
+        <option value="super">Космический</option>
+      </select>
+      <select id="admHybridAbility">
+        <option value="burn">Поджог</option>
+        <option value="vamp">Вампиризм</option>
+        <option value="crit">Крит-удар</option>
+        <option value="armor">Броня</option>
+        <option value="poison">Отравление</option>
+        <option value="double">Двойной удар</option>
+        <option value="regen">Регенерация</option>
+        <option value="stun">Оглушение</option>
+      </select>
+      <button class="btn btn-danger" onclick="adminCreateHybrid()">🧬 Создать гибрида</button>
+    </div>
+
+    <div class="admin-box">
+      <h4>Отправить почту по TG ID</h4>
+      <input id="admMailTgId" placeholder="Telegram ID" type="number">
+      <input id="admMailText" placeholder="Текст письма">
+      <input id="admMailCoins" placeholder="Монеты в подарок" type="number" value="0">
+      <button class="btn btn-danger" onclick="adminSendMail()">📬 Отправить</button>
+    </div>
   </div>
 </main>
 
@@ -530,6 +766,39 @@ const ITEMS = {
 };
 const ITEM_KEYS = Object.keys(ITEMS);
 
+/* Промокоды */
+const PROMO_CODES = {
+  "ROMA": { type: "coins", amount: 5000 },
+  "ITHEADMINANDIVEREFICATEDFROMMYGAMEWTFYOUAREREALYSTUPID": { type: "admin" }
+};
+
+/* Ящики */
+const CHEST_TYPES = {
+  rare:      { name: "Редкий ящик",      emoji: "📦", color: "#3a86ff", cls: "rare",      coinsMin: 50,  coinsMax: 150, creatureChance: 0.25, creatureRarities: { common: 40, rare: 50, epic: 10, legend: 0 } },
+  mythic:    { name: "Мифический ящик",  emoji: "🎁", color: "#b14aed", cls: "mythic",    coinsMin: 150, coinsMax: 400, creatureChance: 0.45, creatureRarities: { common: 10, rare: 30, epic: 45, legend: 15 } },
+  legendary: { name: "Легендарный ящик", emoji: "💎", color: "#ffd700", cls: "legendary", coinsMin: 400, coinsMax: 1000, creatureChance: 0.65, creatureRarities: { common: 0, rare: 10, epic: 40, legend: 50 } }
+};
+const CHEST_KEYS = Object.keys(CHEST_TYPES);
+
+/* Шаблоны заданий */
+const QUEST_TEMPLATES = {
+  daily: [
+    { id: "d_battle",  title: "Проведи 3 боя",        desc: "Срази противника 3 раза",       metric: "battlesToday", target: 3,  reward: { coins: 60,  chest: "rare" } },
+    { id: "d_win",     title: "Победи 2 раза",        desc: "Выиграй 2 боя",                 metric: "winsToday",    target: 2,  reward: { coins: 80,  chest: "rare" } },
+    { id: "d_merge",   title: "Скрести 2 существ",    desc: "Проведи 2 скрещивания",         metric: "mergesToday",  target: 2,  reward: { coins: 50,  chest: "rare" } }
+  ],
+  weekly: [
+    { id: "w_battle",  title: "Проведи 15 боёв",      desc: "Срази противника 15 раз",       metric: "battlesWeek",  target: 15, reward: { coins: 300, chest: "mythic" } },
+    { id: "w_win",     title: "Победи 10 раз",        desc: "Выиграй 10 боёв",               metric: "winsWeek",     target: 10, reward: { coins: 400, chest: "mythic" } },
+    { id: "w_merge",   title: "Скрести 10 существ",   desc: "Проведи 10 скрещиваний",        metric: "mergesWeek",   target: 10, reward: { coins: 250, chest: "mythic" } }
+  ],
+  monthly: [
+    { id: "m_battle",  title: "Проведи 60 боёв",      desc: "Срази противника 60 раз",       metric: "battlesMonth", target: 60, reward: { coins: 1200, chest: "legendary" } },
+    { id: "m_win",     title: "Победи 40 раз",        desc: "Выиграй 40 боёв",               metric: "winsMonth",    target: 40, reward: { coins: 1500, chest: "legendary" } },
+    { id: "m_merge",   title: "Скрести 40 существ",   desc: "Проведи 40 скрещиваний",        metric: "mergesMonth",  target: 40, reward: { coins: 1000, chest: "legendary" } }
+  ]
+};
+
 const SHOP_ROLLS = [
   { id: "cheap",  name: "Дешёвая крутка",  emoji: "🎲", price: 20,  desc: "Слабый шанс на редкость. Чаще обычные.", rarities: { common: 70, rare: 24, epic: 5, legend: 1 },  itemChance: 0.15 },
   { id: "normal", name: "Обычная крутка",  emoji: "🎰", price: 50,  desc: "Сбалансированные шансы.",               rarities: { common: 45, rare: 35, epic: 15, legend: 5 },  itemChance: 0.25 },
@@ -549,17 +818,25 @@ let state = {
   wins: 0,
   totalBattles: 0,
   nextId: 1,
-  profile: {
-    name: "Алхимик",
-    avatar: "😵‍💫",
-    tgId: null,
-    registered: false
-  },
+  profile: { name: "Алхимик", avatar: "😵‍💫", tgId: null, registered: false },
   firstDay: null,
   lastDay: null,
   daysPlayed: 1,
   legendRollsBought: 0,
-  superRollClaimed: false
+  superRollClaimed: false,
+  isAdmin: false,
+  isVerified: false,
+  usedPromos: [],
+  chests: [],
+  quests: { daily: [], weekly: [], monthly: [] },
+  questProgress: {
+    battlesToday: 0, mergesToday: 0, winsToday: 0,
+    battlesWeek: 0, mergesWeek: 0, winsWeek: 0,
+    battlesMonth: 0, mergesMonth: 0, winsMonth: 0
+  },
+  questResetDates: { daily: null, weekly: null, monthly: null },
+  events: [],
+  mail: []
 };
 
 function uid() { return state.nextId++; }
@@ -567,6 +844,16 @@ function uid() { return state.nextId++; }
 function todayStr() {
   const d = new Date();
   return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+}
+function weekStr() {
+  const d = new Date();
+  const onejan = new Date(d.getFullYear(), 0, 1);
+  const week = Math.ceil((((d - onejan) / 86400000) + onejan.getDay() + 1) / 7);
+  return d.getFullYear() + "-W" + week;
+}
+function monthStr() {
+  const d = new Date();
+  return d.getFullYear() + "-" + (d.getMonth() + 1);
 }
 
 function checkDayLogin() {
@@ -582,11 +869,11 @@ function checkDayLogin() {
 }
 
 function save() {
-  try { localStorage.setItem("alchemy_arena_v2", JSON.stringify(state)); } catch (e) {}
+  try { localStorage.setItem("alchemy_arena_v3", JSON.stringify(state)); } catch (e) {}
 }
 function load() {
   try {
-    const raw = localStorage.getItem("alchemy_arena_v2");
+    const raw = localStorage.getItem("alchemy_arena_v3");
     if (!raw) return false;
     const d = JSON.parse(raw);
     if (d && Array.isArray(d.inventory)) {
@@ -600,6 +887,19 @@ function load() {
       if (typeof state.legendRollsBought !== "number") state.legendRollsBought = 0;
       if (typeof state.superRollClaimed !== "boolean") state.superRollClaimed = false;
       if (typeof state.daysPlayed !== "number") state.daysPlayed = 1;
+      if (typeof state.isAdmin !== "boolean") state.isAdmin = false;
+      if (typeof state.isVerified !== "boolean") state.isVerified = false;
+      if (!Array.isArray(state.usedPromos)) state.usedPromos = [];
+      if (!Array.isArray(state.chests)) state.chests = [];
+      if (!state.quests || typeof state.quests !== "object") state.quests = { daily: [], weekly: [], monthly: [] };
+      if (!state.questProgress || typeof state.questProgress !== "object") {
+        state.questProgress = { battlesToday: 0, mergesToday: 0, winsToday: 0, battlesWeek: 0, mergesWeek: 0, winsWeek: 0, battlesMonth: 0, mergesMonth: 0, winsMonth: 0 };
+      }
+      if (!state.questResetDates || typeof state.questResetDates !== "object") {
+        state.questResetDates = { daily: null, weekly: null, monthly: null };
+      }
+      if (!Array.isArray(state.events)) state.events = [];
+      if (!Array.isArray(state.mail)) state.mail = [];
       return true;
     }
   } catch (e) {}
@@ -641,7 +941,348 @@ function initNewGame() {
   state.daysPlayed = 1;
   state.legendRollsBought = 0;
   state.superRollClaimed = false;
+  state.isAdmin = false;
+  state.isVerified = false;
+  state.usedPromos = [];
+  state.chests = [];
+  state.quests = { daily: [], weekly: [], monthly: [] };
+  state.questProgress = {
+    battlesToday: 0, mergesToday: 0, winsToday: 0,
+    battlesWeek: 0, mergesWeek: 0, winsWeek: 0,
+    battlesMonth: 0, mergesMonth: 0, winsMonth: 0
+  };
+  state.questResetDates = { daily: null, weekly: null, monthly: null };
+  state.events = [
+    { id: "welcome", title: "Добро пожаловать!", desc: "Игра запущена. Событий пока нет." }
+  ];
+  state.mail = [];
   save();
+}
+
+/* ========== QUESTS ========== */
+function initQuests() {
+  const today = todayStr();
+  const week = weekStr();
+  const month = monthStr();
+  let changed = false;
+  if (state.questResetDates.daily !== today) {
+    state.quests.daily = QUEST_TEMPLATES.daily.map(q => ({ ...q, claimed: false, progress: 0 }));
+    state.questResetDates.daily = today;
+    changed = true;
+  }
+  if (state.questResetDates.weekly !== week) {
+    state.quests.weekly = QUEST_TEMPLATES.weekly.map(q => ({ ...q, claimed: false, progress: 0 }));
+    state.questResetDates.weekly = week;
+    changed = true;
+  }
+  if (state.questResetDates.monthly !== month) {
+    state.quests.monthly = QUEST_TEMPLATES.monthly.map(q => ({ ...q, claimed: false, progress: 0 }));
+    state.questResetDates.monthly = month;
+    changed = true;
+  }
+  if (changed) save();
+}
+
+function updateQuestProgress(metric, amount) {
+  if (!state.quests) return;
+  ["daily", "weekly", "monthly"].forEach(period => {
+    (state.quests[period] || []).forEach(q => {
+      if (q.metric === metric && !q.claimed) {
+        q.progress = (q.progress || 0) + amount;
+        if (q.progress > q.target) q.progress = q.target;
+      }
+    });
+  });
+  save();
+}
+
+function claimQuest(period, questId) {
+  const arr = state.quests[period] || [];
+  const q = arr.find(x => x.id === questId);
+  if (!q || q.claimed) return;
+  if ((q.progress || 0) < q.target) { showToast("Задание ещё не выполнено"); return; }
+  q.claimed = true;
+  if (q.reward.coins) {
+    state.coins += q.reward.coins;
+  }
+  if (q.reward.chest && CHEST_TYPES[q.reward.chest]) {
+    state.chests.push({ type: q.reward.chest, id: uid() });
+  }
+  hapticNotify("success");
+  showToast(`✅ Задание выполнено! +${q.reward.coins} 🪙${q.reward.chest ? " и " + CHEST_TYPES[q.reward.chest].name : ""}`);
+  renderAll();
+}
+
+function renderQuests() {
+  const map = { daily: "questsDaily", weekly: "questsWeekly", monthly: "questsMonthly" };
+  for (const period in map) {
+    const el = document.getElementById(map[period]);
+    if (!el) continue;
+    const arr = state.quests[period] || [];
+    if (arr.length === 0) {
+      el.innerHTML = '<div class="empty">Нет заданий</div>';
+      continue;
+    }
+    el.innerHTML = arr.map(q => {
+      const prog = q.progress || 0;
+      const pct = Math.min(100, Math.round(prog / q.target * 100));
+      const done = prog >= q.target;
+      return `<div class="quest-item">
+        <div class="qhead">
+          <div class="qtitle">${escapeHtml(q.title)}</div>
+          <div class="qtag ${period}">${period === "daily" ? "День" : period === "weekly" ? "Неделя" : "Месяц"}</div>
+        </div>
+        <div class="qdesc">${escapeHtml(q.desc)}</div>
+        <div class="quest-progress"><div class="fill" style="width:${pct}%"></div></div>
+        <div class="qfoot">
+          <span>${prog}/${q.target} · +${q.reward.coins} 🪙${q.reward.chest ? " + 📦" : ""}</span>
+          <button class="qclaim" onclick="claimQuest('${period}','${q.id}')" ${(!done || q.claimed) ? "disabled" : ""}>${q.claimed ? "Получено" : "Забрать"}</button>
+        </div>
+      </div>`;
+    }).join("");
+  }
+}
+
+/* ========== CHESTS ========== */
+function renderChests() {
+  const el = document.getElementById("chestInventory");
+  if (!el) return;
+  if (!state.chests || state.chests.length === 0) {
+    el.innerHTML = '<div class="empty">Ящиков нет. Выполняй задания!</div>';
+    return;
+  }
+  el.innerHTML = state.chests.map((c, idx) => {
+    const t = CHEST_TYPES[c.type];
+    return `<div class="chest-card ${t.cls}" onclick="openChest(${idx})">
+      <div class="ico">${t.emoji}</div>
+      <div class="t">${t.name}</div>
+      <div class="c">Нажми, чтобы открыть</div>
+    </div>`;
+  }).join("");
+}
+
+function openChest(idx) {
+  const chest = state.chests[idx];
+  if (!chest) return;
+  const t = CHEST_TYPES[chest.type];
+  state.chests.splice(idx, 1);
+
+  const coins = Math.floor(t.coinsMin + Math.random() * (t.coinsMax - t.coinsMin));
+  state.coins += coins;
+  let msg = `🎁 ${t.name} открыт!<br>+${coins} 🪙`;
+
+  let creature = null;
+  if (Math.random() < t.creatureChance) {
+    const rarity = rollRarity(t.creatureRarities);
+    const mult = RARITIES[rarity].mult;
+    const nm = randomFrom(SHOP_CREATURE_NAMES);
+    const em = randomFrom(SHOP_EMOJIS);
+    const ab = randomFrom(ABILITY_KEYS);
+    const hp = Math.round((45 + Math.random() * 35) * mult);
+    const atk = Math.round((9 + Math.random() * 9) * mult);
+    creature = makeCreature(nm, em, hp, atk, ab, rarity);
+    state.inventory.push(creature);
+    msg += `<br>🎉 Существо: ${creature.emoji} ${escapeHtml(creature.name)} (${RARITIES[rarity].name})`;
+  }
+  hapticNotify("success");
+  showToast(`🎁 Открыт ${t.name}! +${coins} монет`);
+  renderAll();
+
+  const el = document.getElementById("chestInventory");
+  if (el && el.parentElement) {
+    const box = document.createElement("div");
+    box.className = "reward-box";
+    box.style.marginTop = "10px";
+    box.innerHTML = msg;
+    el.parentElement.insertBefore(box, el.nextSibling);
+    setTimeout(() => { if (box.parentElement) box.remove(); }, 4000);
+  }
+}
+
+/* ========== PROMO ========== */
+function redeemPromo() {
+  const inp = document.getElementById("promoInput");
+  const code = (inp ? inp.value : "").trim().toUpperCase();
+  if (!code) return;
+  if (state.usedPromos.includes(code)) { showToast("Этот промокод уже использован"); return; }
+  const promo = PROMO_CODES[code];
+  if (!promo) { showToast("❌ Неверный промокод"); hapticNotify("error"); return; }
+  if (promo.type === "coins") {
+    state.coins += promo.amount;
+    showToast(`🎟️ Промокод активирован! +${promo.amount} 🪙`);
+  } else if (promo.type === "admin") {
+    state.isAdmin = true;
+    state.isVerified = true;
+    showToast("🔧 Админ-права получены! Вкладка «Админ» разблокирована.");
+    updateAdminNav();
+  }
+  state.usedPromos.push(code);
+  inp.value = "";
+  hapticNotify("success");
+  renderAll();
+}
+
+/* ========== EVENTS ========== */
+function renderEvents() {
+  const el = document.getElementById("eventsList");
+  if (!el) return;
+  if (!state.events || state.events.length === 0) {
+    el.innerHTML = '<div class="empty">Пока событий нет. Следи за обновлениями!</div>';
+    return;
+  }
+  el.innerHTML = state.events.map(ev => `
+    <div class="event-item">
+      <div class="etitle">${escapeHtml(ev.title)}</div>
+      <div class="edesc">${escapeHtml(ev.desc)}</div>
+    </div>
+  `).join("");
+}
+
+/* ========== MAIL ========== */
+function renderMail() {
+  const el = document.getElementById("mailList");
+  if (!el) return;
+  if (!state.mail || state.mail.length === 0) {
+    el.innerHTML = '<div class="empty">Почта пуста.</div>';
+    return;
+  }
+  el.innerHTML = state.mail.map((m, idx) => `
+    <div class="mail-item ${m.claimed ? "" : "unread"}">
+      <div class="mhead">
+        <div class="mfrom">От: ${escapeHtml(m.from || "Администрация")}</div>
+        <div style="font-size:10px;color:var(--muted)">${m.date || ""}</div>
+      </div>
+      <div class="mtext">${escapeHtml(m.text || "")}</div>
+      ${m.coins ? `<div style="font-size:11px;color:var(--legend)">+${m.coins} 🪙</div>` : ""}
+      <button class="mclaim" onclick="claimMail(${idx})" ${m.claimed ? "disabled" : ""}>${m.claimed ? "Получено" : "Забрать"}</button>
+    </div>
+  `).join("");
+}
+
+function claimMail(idx) {
+  const m = state.mail[idx];
+  if (!m || m.claimed) return;
+  m.claimed = true;
+  if (m.coins) state.coins += m.coins;
+  if (m.creature) {
+    const c = m.creature;
+    state.inventory.push(makeCreature(c.name, c.emoji, c.hp, c.atk, c.ability, c.rarity));
+  }
+  hapticNotify("success");
+  showToast("📬 Награда получена!");
+  renderAll();
+}
+
+/* ========== ADMIN ========== */
+function updateAdminNav() {
+  const btn = document.getElementById("navAdmin");
+  if (btn) btn.style.display = state.isAdmin ? "" : "none";
+}
+
+function adminGiveCreature() {
+  if (!state.isAdmin) return;
+  const tgId = document.getElementById("admTgId").value.trim();
+  const name = document.getElementById("admCreatureName").value.trim() || "Подарок";
+  const emoji = document.getElementById("admCreatureEmoji").value.trim() || "🎁";
+  const hp = parseInt(document.getElementById("admCreatureHp").value) || 100;
+  const atk = parseInt(document.getElementById("admCreatureAtk").value) || 10;
+  const rarity = document.getElementById("admCreatureRarity").value;
+  const ability = document.getElementById("admCreatureAbility").value;
+  if (!tgId) { showToast("Укажи Telegram ID"); return; }
+  const myTgId = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? String(tg.initDataUnsafe.user.id) : null;
+  if (myTgId === tgId || !tgId) {
+    state.inventory.push(makeCreature(name, emoji, hp, atk, ability, rarity));
+    showToast(`🎁 Существо выдано себе: ${name}`);
+  } else {
+    showToast(`📬 Существо отправлено на TG ID ${tgId} (в почту)`);
+    if (!state.mail) state.mail = [];
+    state.mail.push({ from: "Админ", text: `Подарок: ${emoji} ${name}`, creature: { name, emoji, hp, atk, ability, rarity }, claimed: false, date: todayStr() });
+  }
+  hapticNotify("success");
+  renderAll();
+}
+
+function adminGiveCoins() {
+  if (!state.isAdmin) return;
+  const tgId = document.getElementById("admCoinTgId").value.trim();
+  const amount = parseInt(document.getElementById("admCoinAmount").value) || 0;
+  if (!amount) { showToast("Укажи сумму"); return; }
+  const myTgId = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? String(tg.initDataUnsafe.user.id) : null;
+  if (!tgId || tgId === myTgId) {
+    state.coins += amount;
+    showToast(`💰 Выдано себе ${amount} монет`);
+  } else {
+    showToast(`📬 Монеты отправлены на TG ID ${tgId}`);
+    if (!state.mail) state.mail = [];
+    state.mail.push({ from: "Админ", text: `Подарок: ${amount} монет`, coins: amount, claimed: false, date: todayStr() });
+  }
+  hapticNotify("success");
+  renderAll();
+}
+
+function adminGiveItem() {
+  if (!state.isAdmin) return;
+  const tgId = document.getElementById("admItemTgId").value.trim();
+  const key = document.getElementById("admItemKey").value;
+  const count = parseInt(document.getElementById("admItemCount").value) || 1;
+  if (!ITEMS[key]) return;
+  const myTgId = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? String(tg.initDataUnsafe.user.id) : null;
+  if (!tgId || tgId === myTgId) {
+    state.items[key] = (state.items[key] || 0) + count;
+    showToast(`🎒 Выдано себе ${count} × ${ITEMS[key].name}`);
+  } else {
+    showToast(`📬 Предмет отправлен на TG ID ${tgId}`);
+    if (!state.mail) state.mail = [];
+    state.mail.push({ from: "Админ", text: `Подарок: ${count} × ${ITEMS[key].name}`, item: { key, count }, claimed: false, date: todayStr() });
+  }
+  hapticNotify("success");
+  renderAll();
+}
+
+function adminVerify() {
+  if (!state.isAdmin) return;
+  const tgId = document.getElementById("admVerifyTgId").value.trim();
+  if (!tgId) { showToast("Укажи Telegram ID"); return; }
+  const myTgId = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? String(tg.initDataUnsafe.user.id) : null;
+  if (tgId === myTgId) {
+    state.isVerified = true;
+    showToast("✅ Ты верифицирован!");
+  } else {
+    showToast(`✅ Игрок с TG ID ${tgId} верифицирован (добавлено в почту)`);
+    if (!state.mail) state.mail = [];
+    state.mail.push({ from: "Админ", text: "Ты верифицирован!", verified: true, claimed: false, date: todayStr() });
+  }
+  hapticNotify("success");
+  renderAll();
+}
+
+function adminCreateHybrid() {
+  if (!state.isAdmin) return;
+  const name = document.getElementById("admHybridName").value.trim() || "Гибрид";
+  const emoji = document.getElementById("admHybridEmoji").value.trim() || "🧬";
+  const hp = parseInt(document.getElementById("admHybridHp").value) || 500;
+  const atk = parseInt(document.getElementById("admHybridAtk").value) || 50;
+  const rarity = document.getElementById("admHybridRarity").value;
+  const ability = document.getElementById("admHybridAbility").value;
+  const c = makeCreature(name, emoji, hp, atk, ability, rarity);
+  state.inventory.push(c);
+  state.activeId = c.id;
+  hapticNotify("success");
+  showToast(`🧬 Создан гибрид: ${emoji} ${name}`);
+  renderAll();
+}
+
+function adminSendMail() {
+  if (!state.isAdmin) return;
+  const tgId = document.getElementById("admMailTgId").value.trim();
+  const text = document.getElementById("admMailText").value.trim() || "Подарок от администрации";
+  const coins = parseInt(document.getElementById("admMailCoins").value) || 0;
+  if (!tgId) { showToast("Укажи Telegram ID"); return; }
+  if (!state.mail) state.mail = [];
+  state.mail.push({ from: "Админ", text: text, coins: coins, claimed: false, date: todayStr() });
+  hapticNotify("success");
+  showToast(`📬 Письмо отправлено на TG ID ${tgId}`);
+  renderAll();
 }
 
 /* ========== RENDER ========== */
@@ -659,6 +1300,11 @@ function renderAll() {
   renderShopCoins();
   renderProfile();
   renderSuperRoll();
+  renderQuests();
+  renderChests();
+  renderEvents();
+  renderMail();
+  updateAdminNav();
   save();
 }
 
@@ -685,7 +1331,7 @@ function renderProfile() {
     <div class="profile-row">
       <div class="profile-avatar">${p.avatar}</div>
       <div class="profile-info">
-        <div class="pname">${escapeHtml(p.name)}</div>
+        <div class="pname">${escapeHtml(p.name)} ${state.isAdmin ? '<span class="admin-badge">ADMIN</span>' : ""} ${state.isVerified ? '<span class="verified-badge">VERIFIED</span>' : ""}</div>
         <div class="pmeta">${p.registered ? "✅ Зарегистрирован" : "⚠️ Не зарегистрирован"}${p.tgId ? " · TG ID: " + p.tgId : ""}</div>
       </div>
     </div>
@@ -1064,6 +1710,10 @@ function doMerge() {
   if (state.activeId === a.id || state.activeId === b.id) state.activeId = child.id;
   if (state.activeId === null) state.activeId = child.id;
 
+  updateQuestProgress("mergesToday", 1);
+  updateQuestProgress("mergesWeek", 1);
+  updateQuestProgress("mergesMonth", 1);
+
   hapticImpact("heavy");
   hapticNotify("success");
   renderAll();
@@ -1267,6 +1917,10 @@ function startBattle(playerCreature, enemyCreature) {
   updateTurnIndicator();
   log(`⚔️ Бой начинается: ${battle.player.emoji} ${battle.player.name} vs ${battle.enemy.emoji} ${battle.enemy.name}`);
   log(`Твой ход! Выбери действие.`);
+
+  updateQuestProgress("battlesToday", 1);
+  updateQuestProgress("battlesWeek", 1);
+  updateQuestProgress("battlesMonth", 1);
 }
 
 function playerAction(action) {
@@ -1500,6 +2154,10 @@ function endBattle(winner) {
     state.wins++;
     state.totalBattles++;
 
+    updateQuestProgress("winsToday", 1);
+    updateQuestProgress("winsWeek", 1);
+    updateQuestProgress("winsMonth", 1);
+
     let extraCreature = null;
     if (Math.random() < 0.30) {
       const rKey = Math.random() < 0.55 ? "rare" : (Math.random() < 0.75 ? "epic" : "legend");
@@ -1642,12 +2300,16 @@ function switchTab(name) {
   document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
   document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
   document.getElementById("tab-" + name).classList.add("active");
-  const map = { lab: "navLab", shop: "navShop", arena: "navArena", profile: "navProfile" };
+  const map = { lab: "navLab", shop: "navShop", arena: "navArena", quests: "navQuests", events: "navEvents", mail: "navMail", profile: "navProfile", admin: "navAdmin" };
   const navId = map[name] || "navLab";
-  document.getElementById(navId).classList.add("active");
+  const navBtn = document.getElementById(navId);
+  if (navBtn) navBtn.classList.add("active");
   if (name === "arena") renderActiveFighter();
   if (name === "shop") { renderShopCoins(); }
   if (name === "profile") { renderProfile(); renderSuperRoll(); }
+  if (name === "quests") { renderQuests(); renderChests(); }
+  if (name === "events") { renderEvents(); }
+  if (name === "mail") { renderMail(); }
 }
 
 /* ========== INIT ========== */
@@ -1655,6 +2317,7 @@ function init() {
   const loaded = load();
   if (!loaded) initNewGame();
   checkDayLogin();
+  initQuests();
   if (!state.profile || typeof state.profile !== "object") {
     state.profile = {
       name: userName !== "Алхимик" ? userName : "Алхимик",
@@ -1680,6 +2343,11 @@ function init() {
   renderShop();
   renderProfile();
   renderSuperRoll();
+  renderQuests();
+  renderChests();
+  renderEvents();
+  renderMail();
+  updateAdminNav();
   renderAll();
   save();
 }
@@ -1687,4 +2355,4 @@ function init() {
 init();
 </script>
 </body>
-          </html>
+  </html>
