@@ -42,14 +42,14 @@
     position: sticky; top: 0; z-index: 50;
   }
   header .brand {
-    font-weight: 700; font-size: 16px;
+    font-weight: 700; font-size: 15px;
     background: linear-gradient(90deg, var(--neon), var(--neon2));
     -webkit-background-clip: text; background-clip: text; color: transparent;
     letter-spacing: 0.5px;
   }
   header .user {
     font-size: 12px; color: var(--muted);
-    max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    max-width: 35%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
   header .coins {
     font-size: 13px; color: var(--legend); font-weight: 600;
@@ -60,9 +60,9 @@
     position: sticky; top: 49px; z-index: 40;
   }
   nav button {
-    flex: 1; padding: 12px 4px;
+    flex: 1; padding: 12px 2px;
     background: transparent; border: none; color: var(--muted);
-    font-size: 13px; font-weight: 600; cursor: pointer;
+    font-size: 12px; font-weight: 600; cursor: pointer;
     border-bottom: 2px solid transparent;
     transition: all 0.15s;
   }
@@ -79,7 +79,6 @@
   .tab.active { display: block; animation: fadeIn 0.2s; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-  /* creature cards */
   .grid {
     display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
     gap: 8px;
@@ -124,14 +123,9 @@
     cursor: pointer;
   }
 
-  /* lab */
-  .slots {
-    display: flex; gap: 10px; justify-content: center;
-    margin: 12px 0;
-  }
+  .slots { display: flex; gap: 10px; justify-content: center; margin: 12px 0; }
   .slot {
-    flex: 1; max-width: 160px;
-    min-height: 100px;
+    flex: 1; max-width: 160px; min-height: 100px;
     background: var(--panel);
     border: 2px dashed #333366;
     border-radius: 12px;
@@ -170,6 +164,7 @@
     color: #1a0a00;
     box-shadow: 0 0 14px rgba(255,215,0,0.35);
   }
+  .btn-small { padding: 8px; font-size: 12px; margin-top: 6px; }
 
   h3 {
     font-size: 14px; margin: 16px 0 8px;
@@ -177,10 +172,7 @@
   }
   .hint { font-size: 11px; color: var(--muted); margin: 4px 0 8px; line-height: 1.4; }
 
-  /* arena */
-  .fighters {
-    display: flex; gap: 8px; align-items: stretch; margin: 10px 0;
-  }
+  .fighters { display: flex; gap: 8px; align-items: stretch; margin: 10px 0; }
   .fighter {
     flex: 1; background: var(--panel); border-radius: 10px; padding: 10px;
     border: 1px solid #222244; position: relative; overflow: hidden;
@@ -188,9 +180,7 @@
   .fighter .fname { font-size: 12px; font-weight: 700; margin-bottom: 2px; }
   .fighter .femoji { font-size: 28px; }
   .fighter .fstats { font-size: 9px; color: var(--muted); }
-  .hpbar {
-    height: 8px; background: #2a2a44; border-radius: 4px; overflow: hidden; margin-top: 6px;
-  }
+  .hpbar { height: 8px; background: #2a2a44; border-radius: 4px; overflow: hidden; margin-top: 6px; }
   .hpbar .fill {
     height: 100%; width: 100%;
     background: linear-gradient(90deg, var(--ok), #00cc66);
@@ -201,7 +191,7 @@
 
   .log {
     background: #0d0d1a; border: 1px solid #222244; border-radius: 10px;
-    padding: 8px; height: 160px; overflow-y: auto;
+    padding: 8px; height: 150px; overflow-y: auto;
     font-size: 11px; line-height: 1.5; margin-top: 10px;
   }
   .log .entry { padding: 2px 0; border-bottom: 1px dotted #1a1a33; }
@@ -248,6 +238,57 @@
     display: inline-block; font-size: 9px; background: var(--ok); color: #000;
     padding: 1px 6px; border-radius: 6px; font-weight: 700; margin-top: 3px;
   }
+
+  /* shop */
+  .shop-item {
+    background: var(--panel2); border: 1px solid #333366;
+    border-radius: 10px; padding: 10px; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .shop-item .ico { font-size: 28px; }
+  .shop-item .info { flex: 1; }
+  .shop-item .info .t { font-size: 13px; font-weight: 700; }
+  .shop-item .info .d { font-size: 10px; color: var(--muted); margin-top: 2px; }
+  .shop-item .buy {
+    background: linear-gradient(90deg, var(--legend), #ffb700);
+    color: #1a0a00; border: none; border-radius: 8px;
+    padding: 8px 12px; font-size: 12px; font-weight: 700;
+    cursor: pointer; white-space: nowrap;
+  }
+  .shop-item .buy:disabled { opacity: 0.4; cursor: not-allowed; }
+  .shop-item .buy:active { transform: scale(0.96); }
+
+  .item-card {
+    background: var(--panel2); border: 1px solid #b14aed;
+    border-radius: 10px; padding: 8px; text-align: center;
+    font-size: 10px;
+  }
+  .item-card .emoji { font-size: 24px; }
+  .item-card .name { font-weight: 700; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .item-card .cnt { font-size: 9px; color: var(--legend); }
+
+  .battle-actions { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+  .battle-actions .row { display: flex; gap: 6px; }
+  .battle-actions .btn { margin-top: 0; }
+  .action-btn {
+    padding: 12px; border-radius: 10px; border: none;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+    background: var(--panel2); color: var(--text);
+    border: 1px solid #333366;
+    transition: transform 0.1s, background 0.15s;
+  }
+  .action-btn:active { transform: scale(0.97); }
+  .action-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .action-btn.atk { background: linear-gradient(90deg, #ff3366, #cc0044); color: #fff; border: none; }
+  .action-btn.abil { background: linear-gradient(90deg, #b14aed, #7a1fc4); color: #fff; border: none; }
+  .action-btn.item { background: linear-gradient(90deg, #00c2a8, #008f7a); color: #fff; border: none; }
+  .action-btn.def { background: linear-gradient(90deg, #3a86ff, #1a5fcc); color: #fff; border: none; }
+
+  .turn-indicator {
+    text-align: center; font-size: 12px; font-weight: 700;
+    padding: 6px; border-radius: 8px; margin-top: 8px;
+    background: var(--panel); border: 1px solid #333366;
+  }
 </style>
 </head>
 <body>
@@ -259,7 +300,8 @@
 </header>
 
 <nav>
-  <button id="navLab" class="active" onclick="switchTab('lab')">🧪 Лаборатория</button>
+  <button id="navLab" class="active" onclick="switchTab('lab')">🧪 Лаб</button>
+  <button id="navShop" onclick="switchTab('shop')">🛒 Лавка</button>
   <button id="navArena" onclick="switchTab('arena')">⚔️ Арена</button>
 </nav>
 
@@ -273,9 +315,24 @@
     </div>
     <button class="btn btn-primary" id="mergeBtn" onclick="doMerge()" disabled>🔮 Скрестить</button>
 
-    <h3>Инвентарь (<span id="invCount">0</span>)</h3>
-    <div class="hint">Нажми на существо, чтобы поместить в слот. Нажми на ✕, чтобы удалить. Долгое нажатие — выбрать бойцом.</div>
+    <h3>Инвентарь существ (<span id="invCount">0</span>)</h3>
+    <div class="hint">Нажми — в слот. Долгое нажатие — сделать бойцом. ✕ — удалить.</div>
     <div class="grid" id="inventory"></div>
+
+    <h3>Предметы (<span id="itemCount">0</span>)</h3>
+    <div class="hint">Предметы используются в бою кнопкой «Предмет».</div>
+    <div class="grid" id="itemInventory"></div>
+  </div>
+
+  <!-- SHOP TAB -->
+  <div class="tab" id="tab-shop">
+    <h3>🛒 Лавка алхимика</h3>
+    <div class="hint">RNG-крутки за монеты. Чем дороже — тем выше шансы на редких существ и предметы. Монеты дают за победы в бою.</div>
+    <div id="shopList"></div>
+    <div class="reward-box" id="shopReward" style="display:none"></div>
+
+    <h3>Твой баланс</h3>
+    <div class="reward-box">🪙 <span class="big" id="shopCoins">0</span> монет</div>
   </div>
 
   <!-- ARENA TAB -->
@@ -301,11 +358,24 @@
       </div>
     </div>
 
+    <div class="turn-indicator" id="turnIndicator">Бой не начат</div>
+
+    <div class="battle-actions" id="battleActions" style="display:none">
+      <div class="row">
+        <button class="action-btn atk" id="actAttack" onclick="playerAction('attack')">⚔️ Атака</button>
+        <button class="action-btn abil" id="actAbility" onclick="playerAction('ability')">✨ Способность</button>
+      </div>
+      <div class="row">
+        <button class="action-btn item" id="actItem" onclick="playerAction('item')">🎒 Предмет</button>
+        <button class="action-btn def" id="actDefend" onclick="playerAction('defend')">🛡️ Защита</button>
+      </div>
+    </div>
+
     <button class="btn btn-primary" id="fightRandomBtn" onclick="fightRandom()">🎲 Случайный соперник</button>
     <div class="log" id="battleLog"><div class="entry">Выбери бойца и начни бой.</div></div>
 
     <h3>PvP по коду</h3>
-    <div class="hint">Скопируй код своего бойца и отправь другу в Telegram. Вставь код друга, чтобы сразиться с его существом.</div>
+    <div class="hint">Скопируй код своего бойца и отправь другу. Вставь код друга, чтобы сразиться с его существом.</div>
     <button class="btn btn-secondary" onclick="generateCode()">📋 Код моего бойца</button>
     <div class="codebox" id="myCode" style="display:none"></div>
     <textarea id="enemyCode" placeholder="Вставь код соперника сюда..."></textarea>
@@ -341,15 +411,15 @@ function hapticNotify(type) {
 
 /* ========== DATA ========== */
 const RARITIES = {
-  common:  { name: "Обычный",     cls: "rarity-common", mult: 1.0, color: "#888888" },
-  rare:    { name: "Редкий",      cls: "rarity-rare",   mult: 1.35, color: "#3a86ff" },
-  epic:    { name: "Эпический",   cls: "rarity-epic",   mult: 1.75, color: "#b14aed" },
-  legend:  { name: "Легендарный", cls: "rarity-legend", mult: 2.4,  color: "#ffd700" }
+  common:  { name: "Обычный",     cls: "rarity-common", mult: 1.0, color: "#888888", weight: 50 },
+  rare:    { name: "Редкий",      cls: "rarity-rare",   mult: 1.35, color: "#3a86ff", weight: 28 },
+  epic:    { name: "Эпический",   cls: "rarity-epic",   mult: 1.75, color: "#b14aed", weight: 16 },
+  legend:  { name: "Легендарный", cls: "rarity-legend", mult: 2.4,  color: "#ffd700", weight: 6 }
 };
 const RARITY_KEYS = ["common", "rare", "epic", "legend"];
 
 const ABILITIES = {
-  burn:    { name: "Поджог",       emoji: "🔥", desc: "30% шанс нанести доп. урон 25% от атаки" },
+  burn:    { name: "Поджог",       emoji: "🔥", desc: "30% шанс доп. урона 25% от атаки" },
   vamp:    { name: "Вампиризм",    emoji: "🩸", desc: "Восстанавливает 25% нанесённого урона" },
   crit:    { name: "Крит-удар",    emoji: "💥", desc: "20% шанс двойного урона" },
   armor:   { name: "Броня",        emoji: "🛡️", desc: "Снижает получаемый урон на 20%" },
@@ -366,35 +436,72 @@ const BASE_CREATURES = [
   { name: "Металл", emoji: "⚙️", hp: 80, atk: 12, ability: "armor",  rarity: "common" },
   { name: "Зверь",  emoji: "🐺", hp: 65, atk: 15, ability: "double", rarity: "common" },
   { name: "Тень",   emoji: "🌑", hp: 55, atk: 16, ability: "crit",   rarity: "rare"   },
-  { name: "Цветок", emoji: "🌿", hp: 75, atk: 10, ability: "poison", rarity: "common" }
+  { name: "Цветок", emoji: "🌿", hp: 75, atk: 10, ability: "poison", rarity: "common" },
+  { name: "Камень", emoji: "🪨", hp: 90, atk: 9,  ability: "armor",  rarity: "common" },
+  { name: "Ветер",  emoji: "🌪️", hp: 50, atk: 17, ability: "double", rarity: "rare"   },
+  { name: "Лёд",    emoji: "🧊", hp: 65, atk: 13, ability: "stun",   rarity: "rare"   },
+  { name: "Молния", emoji: "⚡", hp: 55, atk: 18, ability: "crit",   rarity: "epic"   }
 ];
 
-const EMOJI_POOL = ["🔥","💧","⚙️","🐺","🌑","🌿","🦊","🐉","👾","🦄","🐙","🦂","🕷️","🧊","⚡","🌪️","💀","👻","🤖","🦅","🐍","🦁","🐻","🦉","🧪","⚗️","🔮","💎"];
+/* Pool существ для магазина */
+const SHOP_CREATURE_NAMES = [
+  "Огненный волк", "Водяной змей", "Стальной голем", "Теневой кот", "Лесной дух",
+  "Кристальный дракон", "Песчаный скорпион", "Ледяная химера", "Грозовой феникс",
+  "Кровавая сова", "Золотой лев", "Ядовитый паук", "Каменный титан", "Небесный олень",
+  "Пламенный демон", "Морской конёк", "Железный носорог", "Лунный заяц", "Солнечный орёл",
+  "Туманный призрак", "Коралловый краб", "Алмазный ёж", "Хрустальная лиса", "Буревой грифон"
+];
+const SHOP_EMOJIS = ["🔥","💧","⚙️","🐺","🌑","🌿","🦊","🐉","👾","🦄","🐙","🦂","🕷️","🧊","⚡","🌪️","💀","👻","🤖","🦅","🐍","🦁","🐻","🦉","🧪","⚗️","🔮","💎","🦋","🐢","🦈","🦖"];
+
+/* Предметы */
+const ITEMS = {
+  potion_small: { name: "Малое зелье",   emoji: "🧪", desc: "Восстанавливает 30 HP",            price: 15, type: "heal", value: 30 },
+  potion_big:   { name: "Большое зелье", emoji: "🍶", desc: "Восстанавливает 70 HP",            price: 35, type: "heal", value: 70 },
+  bomb:         { name: "Алхим-бомба",   emoji: "💣", desc: "Наносит 40 урона врагу",           price: 25, type: "damage", value: 40 },
+  poison_flask: { name: "Флакон яда",    emoji: "☠️", desc: "Отравляет врага на 3 раунда (25 урона)", price: 30, type: "poison", value: 25 },
+  elixir_atk:   { name: "Эликсир силы",  emoji: "💪", desc: "+10 к атаке до конца боя",          price: 28, type: "buff_atk", value: 10 },
+  elixir_def:   { name: "Эликсир брони", emoji: "🛡️", desc: "-30% получаемого урона до конца боя", price: 28, type: "buff_def", value: 0.3 },
+  revive:       { name: "Феникс-слеза",  emoji: "🪶", desc: "Воскрешает с 50% HP (авто)",       price: 60, type: "revive", value: 0.5 }
+};
+const ITEM_KEYS = Object.keys(ITEMS);
+
+/* RNG-крутки магазина */
+const SHOP_ROLLS = [
+  { id: "cheap",  name: "Дешёвая крутка",  emoji: "🎲", price: 20,  desc: "Слабый шанс на редкость. Чаще обычные.", rarities: { common: 70, rare: 24, epic: 5, legend: 1 },  itemChance: 0.15 },
+  { id: "normal", name: "Обычная крутка",  emoji: "🎰", price: 50,  desc: "Сбалансированные шансы.",               rarities: { common: 45, rare: 35, epic: 15, legend: 5 },  itemChance: 0.25 },
+  { id: "good",   name: "Хорошая крутка",  emoji: "🎁", price: 100, desc: "Повышенный шанс на редких и эпических.", rarities: { common: 20, rare: 40, epic: 30, legend: 10 }, itemChance: 0.35 },
+  { id: "epic",   name: "Эпическая крутка",emoji: "💜", price: 200, desc: "Эпические и легендарные чаще.",          rarities: { common: 5,  rare: 25, epic: 50, legend: 20 }, itemChance: 0.45 },
+  { id: "legend", name: "Легендарная крутка", emoji: "👑", price: 400, desc: "Максимальные шансы на легендарных!", rarities: { common: 0,  rare: 10, epic: 40, legend: 50 }, itemChance: 0.55 }
+];
 
 /* ========== STATE ========== */
 let state = {
   inventory: [],
+  items: {},
   slot0: null,
   slot1: null,
   activeId: null,
   coins: 0,
   wins: 0,
+  totalBattles: 0,
   nextId: 1
 };
 
 function uid() { return state.nextId++; }
 
 function save() {
-  try { localStorage.setItem("alchemy_arena_v1", JSON.stringify(state)); } catch (e) {}
+  try { localStorage.setItem("alchemy_arena_v2", JSON.stringify(state)); } catch (e) {}
 }
 function load() {
   try {
-    const raw = localStorage.getItem("alchemy_arena_v1");
+    const raw = localStorage.getItem("alchemy_arena_v2");
     if (!raw) return false;
     const d = JSON.parse(raw);
     if (d && Array.isArray(d.inventory)) {
       state = d;
+      if (!state.items || typeof state.items !== "object") state.items = {};
       if (typeof state.nextId !== "number") state.nextId = 1;
+      if (typeof state.totalBattles !== "number") state.totalBattles = 0;
       return true;
     }
   } catch (e) {}
@@ -418,11 +525,13 @@ function initNewGame() {
   state.inventory = BASE_CREATURES.map(c =>
     makeCreature(c.name, c.emoji, c.hp, c.atk, c.ability, c.rarity)
   );
+  state.items = { potion_small: 2, bomb: 1 };
   state.slot0 = null;
   state.slot1 = null;
   state.activeId = state.inventory[0] ? state.inventory[0].id : null;
-  state.coins = 50;
+  state.coins = 120;
   state.wins = 0;
+  state.totalBattles = 0;
   save();
 }
 
@@ -435,13 +544,23 @@ function getCreatureById(id) {
 function renderAll() {
   renderCoins();
   renderInventory();
+  renderItems();
   renderSlots();
   renderActiveFighter();
+  renderShopCoins();
   save();
 }
 
 function renderCoins() {
   document.getElementById("coinDisplay").textContent = "🪙 " + state.coins;
+}
+function renderShopCoins() {
+  const el = document.getElementById("shopCoins");
+  if (el) el.textContent = state.coins;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 }
 
 function creatureCardHTML(c, opts) {
@@ -450,7 +569,6 @@ function creatureCardHTML(c, opts) {
   const ab = ABILITIES[c.ability];
   const abTxt = ab ? ab.emoji + " " + ab.name : "";
   const isActive = state.activeId === c.id;
-  const inSlot = state.slot0 === c.id || state.slot1 === c.id;
   let cls = "card " + r.cls;
   if (isActive) cls += " selected";
   let delBtn = opts.showDelete ? `<div class="del" onclick="event.stopPropagation(); deleteCreature(${c.id})">✕</div>` : "";
@@ -464,18 +582,33 @@ function creatureCardHTML(c, opts) {
   </div>`;
 }
 
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-}
-
 function renderInventory() {
   const inv = document.getElementById("inventory");
   document.getElementById("invCount").textContent = state.inventory.length;
   if (state.inventory.length === 0) {
-    inv.innerHTML = '<div class="empty">Инвентарь пуст. Скрещивай существ, чтобы создать новых!</div>';
+    inv.innerHTML = '<div class="empty">Инвентарь пуст. Скрещивай существ или купи в лавке!</div>';
     return;
   }
   inv.innerHTML = state.inventory.map(c => creatureCardHTML(c, { showDelete: true })).join("");
+}
+
+function renderItems() {
+  const el = document.getElementById("itemInventory");
+  const keys = Object.keys(state.items).filter(k => state.items[k] > 0);
+  document.getElementById("itemCount").textContent = keys.reduce((s, k) => s + state.items[k], 0);
+  if (keys.length === 0) {
+    el.innerHTML = '<div class="empty">Нет предметов. Купи в лавке!</div>';
+    return;
+  }
+  el.innerHTML = keys.map(k => {
+    const it = ITEMS[k];
+    if (!it) return "";
+    return `<div class="item-card" title="${escapeHtml(it.desc)}">
+      <div class="emoji">${it.emoji}</div>
+      <div class="name">${escapeHtml(it.name)}</div>
+      <div class="cnt">×${state.items[k]}</div>
+    </div>`;
+  }).join("");
 }
 
 function renderSlots() {
@@ -506,7 +639,7 @@ function renderActiveFighter() {
   const box = document.getElementById("activeFighterBox");
   const c = getCreatureById(state.activeId);
   if (!c) {
-    box.innerHTML = '<div class="empty">Нет активного бойца. Выбери существо долгим нажатием (или правой кнопкой).</div>';
+    box.innerHTML = '<div class="empty">Нет активного бойца. Выбери существо долгим нажатием.</div>';
     updateArenaFighterDisplay("P", null);
     return;
   }
@@ -518,18 +651,89 @@ function renderActiveFighter() {
     <div class="fstats">❤️ ${c.maxHp} HP · ⚔️ ${c.atk} ATK · ${ab ? ab.emoji + " " + ab.name : "нет способности"}</div>
     <div class="active-indicator">АКТИВНЫЙ БОЕЦ</div>
   </div>`;
-  updateArenaFighterDisplay("P", c);
+  if (!battleInProgress) updateArenaFighterDisplay("P", c);
+}
+
+/* ========== SHOP ========== */
+function renderShop() {
+  const el = document.getElementById("shopList");
+  el.innerHTML = SHOP_ROLLS.map(r => `
+    <div class="shop-item">
+      <div class="ico">${r.emoji}</div>
+      <div class="info">
+        <div class="t">${r.name}</div>
+        <div class="d">${r.desc}<br>Шансы: ${Object.entries(r.rarities).filter(([k,v])=>v>0).map(([k,v]) => `${RARITIES[k].name} ${v}%`).join(", ")} · Предмет ${Math.round(r.itemChance*100)}%</div>
+      </div>
+      <button class="buy" data-roll="${r.id}" onclick="buyRoll('${r.id}')">${r.price} 🪙</button>
+    </div>
+  `).join("");
+}
+
+function rollRarity(weights) {
+  let total = 0;
+  for (const k in weights) total += weights[k];
+  let roll = Math.random() * total;
+  for (const k in weights) {
+    roll -= weights[k];
+    if (roll <= 0) return k;
+  }
+  return "common";
+}
+
+function randomFrom(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function buyRoll(id) {
+  const roll = SHOP_ROLLS.find(r => r.id === id);
+  if (!roll) return;
+  if (state.coins < roll.price) {
+    showToast("Недостаточно монет!");
+    hapticNotify("error");
+    return;
+  }
+  state.coins -= roll.price;
+  const isItem = Math.random() < roll.itemChance;
+
+  const rewardBox = document.getElementById("shopReward");
+  rewardBox.style.display = "block";
+
+  if (isItem) {
+    const itemKey = randomFrom(ITEM_KEYS);
+    state.items[itemKey] = (state.items[itemKey] || 0) + 1;
+    const it = ITEMS[itemKey];
+    rewardBox.innerHTML = `🎁 <span class="big">Предмет!</span><br>${it.emoji} <b>${escapeHtml(it.name)}</b><br><span style="font-size:11px;color:var(--muted)">${escapeHtml(it.desc)}</span>`;
+    showToast(`🎁 Выпал предмет: ${it.name}`);
+  } else {
+    const rarity = rollRarity(roll.rarities);
+    const mult = RARITIES[rarity].mult;
+    const name = randomFrom(SHOP_CREATURE_NAMES);
+    const emoji = randomFrom(SHOP_EMOJIS);
+    const ability = randomFrom(ABILITY_KEYS);
+    const baseHp = 45 + Math.floor(Math.random() * 45);
+    const baseAtk = 9 + Math.floor(Math.random() * 11);
+    const hp = Math.round(baseHp * mult);
+    const atk = Math.round(baseAtk * mult);
+    const c = makeCreature(name, emoji, hp, atk, ability, rarity);
+    state.inventory.push(c);
+    rewardBox.innerHTML = `🎁 <span class="big">Существо!</span><br>
+      <span style="color:${RARITIES[rarity].color};font-weight:700">${emoji} ${escapeHtml(name)}</span><br>
+      <span style="font-size:11px">${RARITIES[rarity].name} · ❤️${hp} ⚔️${atk} · ${ABILITIES[ability].emoji} ${ABILITIES[ability].name}</span>`;
+    showToast(`🎉 Выпало: ${emoji} ${name} (${RARITIES[rarity].name})`);
+  }
+
+  hapticImpact("heavy");
+  hapticNotify("success");
+  renderAll();
 }
 
 /* ========== LAB LOGIC ========== */
 function onCardClick(id) {
-  // если уже в слоте — убрать
   if (state.slot0 === id) { state.slot0 = null; renderSlots(); return; }
   if (state.slot1 === id) { state.slot1 = null; renderSlots(); return; }
-  // иначе в свободный слот
   if (state.slot0 === null) { state.slot0 = id; }
   else if (state.slot1 === null) { state.slot1 = id; }
-  else { state.slot1 = id; } // заменяем второй
+  else { state.slot1 = id; }
   hapticImpact("light");
   renderSlots();
 }
@@ -557,14 +761,12 @@ function setActive(id) {
 
 /* ========== MERGE ========== */
 function combineNames(a, b) {
-  const na = a.name;
-  const nb = b.name;
+  const na = a.name, nb = b.name;
   if (na === nb) return na + " II";
   const cutA = Math.max(3, Math.ceil(na.length / 2));
   const cutB = Math.max(3, Math.ceil(nb.length / 2));
   let partA = na.slice(0, cutA);
   let partB = nb.slice(nb.length - cutB);
-  // иногда берём начало второго
   if (Math.random() < 0.5) partB = nb.slice(0, cutB);
   return partA + partB;
 }
@@ -572,14 +774,14 @@ function combineNames(a, b) {
 function pickEmoji(a, b) {
   if (Math.random() < 0.5 && a.emoji) return a.emoji;
   if (Math.random() < 0.5 && b.emoji) return b.emoji;
-  return EMOJI_POOL[Math.floor(Math.random() * EMOJI_POOL.length)];
+  return randomFrom(SHOP_EMOJIS);
 }
 
 function pickRarity(a, b) {
   const ra = RARITY_KEYS.indexOf(a.rarity);
   const rb = RARITY_KEYS.indexOf(b.rarity);
   let base = Math.max(ra, rb);
-  let roll = Math.random();
+  const roll = Math.random();
   if (roll < 0.08) base += 2;
   else if (roll < 0.22) base += 1;
   else if (roll < 0.35) base = Math.max(0, base - 1);
@@ -589,16 +791,12 @@ function pickRarity(a, b) {
 
 function pickAbility(a, b) {
   const pool = [a.ability, b.ability];
-  // мутация — новая способность
   if (Math.random() < 0.35) {
     const others = ABILITY_KEYS.filter(k => k !== a.ability && k !== b.ability);
-    if (others.length) return others[Math.floor(Math.random() * others.length)];
+    if (others.length) return randomFrom(others);
   }
-  // иногда добавляем третью
-  if (Math.random() < 0.15) {
-    return ABILITY_KEYS[Math.floor(Math.random() * ABILITY_KEYS.length)];
-  }
-  return pool[Math.floor(Math.random() * pool.length)];
+  if (Math.random() < 0.15) return randomFrom(ABILITY_KEYS);
+  return randomFrom(pool);
 }
 
 function doMerge() {
@@ -608,35 +806,25 @@ function doMerge() {
 
   const rarity = pickRarity(a, b);
   const mult = RARITIES[rarity].mult;
-
   const baseHp = (a.maxHp + b.maxHp) / 2;
   const baseAtk = (a.atk + b.atk) / 2;
-
   const hp = Math.round(baseHp * mult * (0.9 + Math.random() * 0.25));
   const atk = Math.round(baseAtk * mult * (0.9 + Math.random() * 0.25));
-
   const name = combineNames(a, b);
   const emoji = pickEmoji(a, b);
   const ability = pickAbility(a, b);
-
   const child = makeCreature(name, emoji, hp, atk, ability, rarity);
 
-  // удаляем родителей
   state.inventory = state.inventory.filter(c => c.id !== a.id && c.id !== b.id);
   state.inventory.push(child);
   state.slot0 = null;
   state.slot1 = null;
-
-  if (state.activeId === a.id || state.activeId === b.id) {
-    state.activeId = child.id;
-  }
+  if (state.activeId === a.id || state.activeId === b.id) state.activeId = child.id;
   if (state.activeId === null) state.activeId = child.id;
 
   hapticImpact("heavy");
   hapticNotify("success");
   renderAll();
-
-  // показать результат
   showToast(`✨ Получилось: ${emoji} ${name} (${RARITIES[rarity].name})`);
 }
 
@@ -655,7 +843,7 @@ function showToast(msg) {
   toastTimer = setTimeout(() => { el.style.opacity = "0"; }, 2200);
 }
 
-/* ========== BATTLE ENGINE ========== */
+/* ========== BATTLE ENGINE (manual) ========== */
 function makeBattleCreature(c) {
   return {
     id: c.id,
@@ -664,18 +852,21 @@ function makeBattleCreature(c) {
     maxHp: c.maxHp,
     hp: c.maxHp,
     atk: c.atk,
+    baseAtk: c.atk,
     ability: c.ability,
     rarity: c.rarity,
     poisonTurns: 0,
-    stunTurns: 0
+    poisonDmg: 0,
+    stunTurns: 0,
+    defBuff: 0,
+    revived: false
   };
 }
 
-function cloneBattle(c) {
-  return Object.assign({}, c, { poisonTurns: c.poisonTurns || 0, stunTurns: c.stunTurns || 0 });
-}
-
+let battle = null;
+let battleInProgress = false;
 let battleLogEl = null;
+
 function clearLog() {
   battleLogEl = document.getElementById("battleLog");
   battleLogEl.innerHTML = "";
@@ -723,42 +914,38 @@ function animateHit(side, amount, type) {
   setTimeout(() => f.remove(), 850);
 }
 
-function calcDamage(attacker, defender, isSecond) {
+function calcDamage(attacker, defender) {
   let dmg = attacker.atk * (0.85 + Math.random() * 0.3);
   let isCrit = false;
   let abilityLog = [];
-
-  const ab = attacker.ability;
-  if (ab === "crit" && Math.random() < 0.20) {
+  if (attacker.ability === "crit" && Math.random() < 0.20) {
     dmg *= 2;
     isCrit = true;
     abilityLog.push("💥 КРИТ!");
   }
-
-  if (defender.ability === "armor") {
-    dmg *= 0.8;
-  }
-
+  if (defender.ability === "armor") dmg *= 0.8;
+  if (defender.defBuff) dmg *= (1 - defender.defBuff);
   dmg = Math.max(1, Math.round(dmg));
   return { dmg, isCrit, abilityLog };
 }
 
-function applyAbilityAfterHit(attacker, defender, dmg, isCrit, logs) {
+function applyAbilityAfterHit(attacker, defender, dmg, attackerSide, defenderSide, logs) {
   const ab = attacker.ability;
   if (ab === "burn" && Math.random() < 0.30) {
     const burn = Math.max(1, Math.round(attacker.atk * 0.25));
     defender.hp -= burn;
     logs.push(`🔥 Поджог: +${burn} урона`);
-    animateHit(defender === battle.enemy ? "E" : "P", burn, "dmg");
+    animateHit(defenderSide, burn, "dmg");
   }
   if (ab === "vamp") {
     const heal = Math.max(1, Math.round(dmg * 0.25));
     attacker.hp = Math.min(attacker.maxHp, attacker.hp + heal);
     logs.push(`🩸 Вампиризм: +${heal} HP`);
-    animateHit(attacker === battle.player ? "P" : "E", heal, "heal");
+    animateHit(attackerSide, heal, "heal");
   }
   if (ab === "poison" && Math.random() < 0.20 && defender.poisonTurns <= 0) {
     defender.poisonTurns = 3;
+    defender.poisonDmg = 8;
     logs.push(`☠️ Отравление на 3 раунда`);
   }
   if (ab === "stun" && Math.random() < 0.15 && defender.stunTurns <= 0) {
@@ -769,192 +956,366 @@ function applyAbilityAfterHit(attacker, defender, dmg, isCrit, logs) {
     const heal = Math.max(1, Math.round(attacker.maxHp * 0.06));
     attacker.hp = Math.min(attacker.maxHp, attacker.hp + heal);
     logs.push(`💚 Регенерация: +${heal} HP`);
-    animateHit(attacker === battle.player ? "P" : "E", heal, "heal");
+    animateHit(attackerSide, heal, "heal");
   }
 }
 
-function doAttack(attacker, defender, attackerSide, defenderSide, roundLogs) {
+function basicAttack(attacker, defender, attackerSide, defenderSide, logs) {
   if (attacker.hp <= 0 || defender.hp <= 0) return;
-  if (attacker.stunTurns > 0) {
-    roundLogs.push(`${attacker.emoji} ${attacker.name} оглушён и пропускает ход`);
-    attacker.stunTurns--;
-    return;
-  }
-
-  const res = calcDamage(attacker, defender, false);
-  let dmg = res.dmg;
-  const isCrit = res.isCrit;
-  const abilityLog = res.abilityLog;
-
-  defender.hp -= dmg;
-  animateHit(defenderSide, dmg, isCrit ? "crit" : "dmg");
-
-  const sideName = attackerSide === "P" ? "Ты" : "Соперник";
-  let hitTxt = `${attacker.emoji} ${attacker.name} наносит <span class="dmg">${dmg}</span> урона`;
-  if (isCrit) hitTxt += ` <span class="crit">КРИТ!</span>`;
-  roundLogs.push(hitTxt);
-
-  applyAbilityAfterHit(attacker, defender, dmg, isCrit, roundLogs);
-
-  // двойной удар
+  const res = calcDamage(attacker, defender);
+  defender.hp -= res.dmg;
+  animateHit(defenderSide, res.dmg, res.isCrit ? "crit" : "dmg");
+  let hitTxt = `${attacker.emoji} ${attacker.name} наносит <span class="dmg">${res.dmg}</span> урона`;
+  if (res.isCrit) hitTxt += ` <span class="crit">КРИТ!</span>`;
+  logs.push(hitTxt);
+  applyAbilityAfterHit(attacker, defender, res.dmg, attackerSide, defenderSide, logs);
   if (attacker.ability === "double" && Math.random() < 0.25 && defender.hp > 0) {
-    const res2 = calcDamage(attacker, defender, true);
+    const res2 = calcDamage(attacker, defender);
     defender.hp -= res2.dmg;
     animateHit(defenderSide, res2.dmg, "dmg");
-    roundLogs.push(`⚡ Двойной удар! Ещё <span class="dmg">${res2.dmg}</span> урона`);
-    applyAbilityAfterHit(attacker, defender, res2.dmg, false, roundLogs);
+    logs.push(`⚡ Двойной удар! Ещё <span class="dmg">${res2.dmg}</span> урона`);
+    applyAbilityAfterHit(attacker, defender, res2.dmg, attackerSide, defenderSide, logs);
   }
 }
 
-function tickPoison(c, side, roundLogs) {
+function tickPoison(c, side, logs) {
   if (c.poisonTurns > 0 && c.hp > 0) {
-    const dmg = 8;
+    const dmg = c.poisonDmg || 8;
     c.hp -= dmg;
     c.poisonTurns--;
     animateHit(side, dmg, "dmg");
-    roundLogs.push(`☠️ ${c.emoji} ${c.name} получает ${dmg} урона от яда (осталось ${c.poisonTurns} р.)`);
+    logs.push(`☠️ ${c.emoji} ${c.name} получает ${dmg} урона от яда (осталось ${c.poisonTurns} р.)`);
   }
 }
 
-let battle = null;
-let battleInProgress = false;
+function updateTurnIndicator() {
+  const el = document.getElementById("turnIndicator");
+  if (!battle) { el.textContent = "Бой не начат"; return; }
+  if (battle.state === "player") el.textContent = "🎯 Твой ход — выбери действие";
+  else if (battle.state === "enemy") el.textContent = "⏳ Ход соперника...";
+  else if (battle.state === "over") el.textContent = "🏁 Бой окончен";
+  else el.textContent = "Бой...";
+}
 
-function startBattle(playerCreature, enemyCreature, rewardInfo) {
+function setBattleButtonsEnabled(en) {
+  ["actAttack", "actAbility", "actItem", "actDefend"].forEach(id => {
+    const b = document.getElementById(id);
+    if (b) b.disabled = !en;
+  });
+}
+
+function startBattle(playerCreature, enemyCreature) {
   if (battleInProgress) return;
-  if (!playerCreature || !enemyCreature) {
-    log("Нужен активный боец и соперник.");
-    return;
-  }
   battleInProgress = true;
   clearLog();
   battle = {
     player: makeBattleCreature(playerCreature),
     enemy: makeBattleCreature(enemyCreature),
     round: 0,
-    rewardInfo: rewardInfo
+    state: "player",
+    playerDefending: false,
+    itemUsed: false
   };
   updateArenaFighterDisplay("P", battle.player);
   updateArenaFighterDisplay("E", battle.enemy);
-
   document.getElementById("rewardBox").style.display = "none";
-  log(`⚔️ Бой начинается: ${battle.player.emoji} ${battle.player.name} vs ${battle.enemy.emoji} ${battle.enemy.name}`);
-
-  // отключаем кнопки
   document.getElementById("fightRandomBtn").disabled = true;
-
-  let round = 0;
-  const maxRounds = 30;
-
-  function nextRound() {
-    if (battle.player.hp <= 0 || battle.enemy.hp <= 0 || round >= maxRounds) {
-      endBattle();
-      return;
-    }
-    round++;
-    battle.round = round;
-    logRound(round);
-
-    let roundLogs = [];
-
-    // яд тикает в начале раунда
-    tickPoison(battle.player, "P", roundLogs);
-    tickPoison(battle.enemy, "E", roundLogs);
-
-    if (battle.player.hp <= 0 || battle.enemy.hp <= 0) {
-      roundLogs.forEach(l => log(l));
-      updateArenaFighterDisplay("P", battle.player);
-      updateArenaFighterDisplay("E", battle.enemy);
-      setTimeout(endBattle, 300);
-      return;
-    }
-
-    // кто быстрее — тот бьёт первым (по atk)
-    const playerFirst = battle.player.atk >= battle.enemy.atk || (battle.player.atk === battle.enemy.atk && Math.random() < 0.5);
-    if (playerFirst) {
-      doAttack(battle.player, battle.enemy, "P", "E", roundLogs);
-      if (battle.enemy.hp > 0) doAttack(battle.enemy, battle.player, "E", "P", roundLogs);
-    } else {
-      doAttack(battle.enemy, battle.player, "E", "P", roundLogs);
-      if (battle.player.hp > 0) doAttack(battle.player, battle.enemy, "P", "E", roundLogs);
-    }
-
-    roundLogs.forEach(l => log(l));
-    updateArenaFighterDisplay("P", battle.player);
-    updateArenaFighterDisplay("E", battle.enemy);
-
-    setTimeout(nextRound, 700);
-  }
-
-  setTimeout(nextRound, 500);
+  document.getElementById("battleActions").style.display = "flex";
+  setBattleButtonsEnabled(true);
+  updateTurnIndicator();
+  log(`⚔️ Бой начинается: ${battle.player.emoji} ${battle.player.name} vs ${battle.enemy.emoji} ${battle.enemy.name}`);
+  log(`Твой ход! Выбери действие.`);
 }
 
-function endBattle() {
+function playerAction(action) {
+  if (!battle || battle.state !== "player" || battleInProgress === false) return;
+  if (battle.state !== "player") return;
+  battle.state = "busy";
+  setBattleButtonsEnabled(false);
+  updateTurnIndicator();
+
+  const p = battle.player;
+  const e = battle.enemy;
+  let logs = [];
+
+  if (action === "attack") {
+    basicAttack(p, e, "P", "E", logs);
+    logs.forEach(l => log(l));
+    updateArenaFighterDisplay("P", p); updateArenaFighterDisplay("E", e);
+    if (e.hp <= 0) { setTimeout(() => endBattle("player"), 400); return; }
+    enemyTurn();
+  } else if (action === "ability") {
+    const ab = p.ability;
+    let dmg = Math.round(p.atk * 1.4 * (0.9 + Math.random() * 0.2));
+    if (e.ability === "armor") dmg = Math.round(dmg * 0.8);
+    if (e.defBuff) dmg = Math.round(dmg * (1 - e.defBuff));
+    dmg = Math.max(1, dmg);
+    e.hp -= dmg;
+    animateHit("E", dmg, "crit");
+    logs.push(`✨ ${ABILITIES[ab].emoji} <span class="abil">${ABILITIES[ab].name}</span> — <span class="dmg">${dmg}</span> урона`);
+    if (ab === "burn") { const b = Math.round(p.atk * 0.35); e.hp -= b; animateHit("E", b, "dmg"); logs.push(`🔥 Горение: +${b} урона`); }
+    if (ab === "vamp") { const h = Math.round(dmg * 0.4); p.hp = Math.min(p.maxHp, p.hp + h); animateHit("P", h, "heal"); logs.push(`🩸 Вампиризм: +${h} HP`); }
+    if (ab === "poison") { e.poisonTurns = 3; e.poisonDmg = 12; logs.push(`☠️ Сильный яд на 3 раунда (12/раунд)`); }
+    if (ab === "stun") { e.stunTurns = 1; logs.push(`💫 Оглушение!`); }
+    if (ab === "regen") { const h = Math.round(p.maxHp * 0.15); p.hp = Math.min(p.maxHp, p.hp + h); animateHit("P", h, "heal"); logs.push(`💚 Регенерация: +${h} HP`); }
+    if (ab === "armor") { p.defBuff = 0.3; logs.push(`🛡️ Броня: -30% урона до конца боя`); }
+    if (ab === "double") { const d2 = Math.round(p.atk * 0.8); e.hp -= d2; animateHit("E", d2, "dmg"); logs.push(`⚡ Двойной удар: +${d2}`); }
+    logs.forEach(l => log(l));
+    updateArenaFighterDisplay("P", p); updateArenaFighterDisplay("E", e);
+    if (e.hp <= 0) { setTimeout(() => endBattle("player"), 400); return; }
+    enemyTurn();
+  } else if (action === "item") {
+    showItemMenu();
+  } else if (action === "defend") {
+    p.defBuff = Math.max(p.defBuff, 0.5);
+    logs.push(`🛡️ Ты защищаешься: -50% урона в этот ход`);
+    logs.forEach(l => log(l));
+    enemyTurn(true);
+  }
+}
+
+function showItemMenu() {
+  const keys = Object.keys(state.items).filter(k => state.items[k] > 0);
+  if (keys.length === 0) {
+    showToast("Нет предметов! Купи в лавке.");
+    battle.state = "player";
+    setBattleButtonsEnabled(true);
+    updateTurnIndicator();
+    return;
+  }
+  let overlay = document.getElementById("itemOverlay");
+  if (overlay) overlay.remove();
+  overlay = document.createElement("div");
+  overlay.id = "itemOverlay";
+  overlay.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;";
+  const box = document.createElement("div");
+  box.style.cssText = "background:#12121f;border:1px solid #00f0ff;border-radius:14px;padding:16px;width:100%;max-width:400px;max-height:80vh;overflow-y:auto;";
+  box.innerHTML = `<div style="font-size:15px;font-weight:700;color:#00f0ff;margin-bottom:10px">🎒 Выбери предмет</div>`;
+  keys.forEach(k => {
+    const it = ITEMS[k];
+    const btn = document.createElement("button");
+    btn.style.cssText = "display:flex;align-items:center;gap:10px;width:100%;background:#1a1a2e;border:1px solid #333366;border-radius:10px;padding:10px;margin-bottom:8px;color:#e0e0ff;font-size:13px;cursor:pointer;text-align:left;";
+    btn.innerHTML = `<span style="font-size:24px">${it.emoji}</span><span style="flex:1"><b>${escapeHtml(it.name)}</b> ×${state.items[k]}<br><span style="font-size:10px;color:#8888aa">${escapeHtml(it.desc)}</span></span>`;
+    btn.onclick = () => { overlay.remove(); useItem(k); };
+    box.appendChild(btn);
+  });
+  const cancel = document.createElement("button");
+  cancel.textContent = "Отмена";
+  cancel.style.cssText = "width:100%;padding:10px;border-radius:10px;border:1px solid #333366;background:#1a1a2e;color:#e0e0ff;font-size:13px;cursor:pointer;margin-top:4px;";
+  cancel.onclick = () => {
+    overlay.remove();
+    battle.state = "player";
+    setBattleButtonsEnabled(true);
+    updateTurnIndicator();
+  };
+  box.appendChild(cancel);
+  overlay.appendChild(box);
+  document.body.appendChild(overlay);
+}
+
+function useItem(key) {
   if (!battle) return;
+  const it = ITEMS[key];
+  if (!it) return;
+  if (!state.items[key] || state.items[key] <= 0) return;
+  state.items[key]--;
+  if (state.items[key] <= 0) delete state.items[key];
+
+  const p = battle.player, e = battle.enemy;
+  let logs = [];
+  logs.push(`🎒 Использован ${it.emoji} <b>${it.name}</b>`);
+
+  if (it.type === "heal") {
+    const h = Math.min(it.value, p.maxHp - p.hp);
+    p.hp += h;
+    animateHit("P", h, "heal");
+    logs.push(`💚 Восстановлено ${h} HP`);
+  } else if (it.type === "damage") {
+    e.hp -= it.value;
+    animateHit("E", it.value, "dmg");
+    logs.push(`💥 ${it.value} урона сопернику`);
+  } else if (it.type === "poison") {
+    e.poisonTurns = 3;
+    e.poisonDmg = Math.round(it.value / 3);
+    logs.push(`☠️ Отравление на 3 раунда (${e.poisonDmg}/раунд)`);
+  } else if (it.type === "buff_atk") {
+    p.atk += it.value;
+    logs.push(`💪 Атака +${it.value} до конца боя`);
+  } else if (it.type === "buff_def") {
+    p.defBuff = Math.max(p.defBuff, it.value);
+    logs.push(`🛡️ Броня +${Math.round(it.value * 100)}% до конца боя`);
+  } else if (it.type === "revive") {
+    p.revived = true;
+    logs.push(`🪶 Слеза феникса активирована: при смерти воскреснешь с ${Math.round(it.value*100)}% HP`);
+    p.revivePct = it.value;
+  }
+
+  logs.forEach(l => log(l));
+  updateArenaFighterDisplay("P", p); updateArenaFighterDisplay("E", e);
+  if (e.hp <= 0) { setTimeout(() => endBattle("player"), 400); return; }
+  enemyTurn();
+}
+
+function enemyTurn(playerDefended) {
+  if (!battle) return;
+  battle.state = "enemy";
+  updateTurnIndicator();
+
+  setTimeout(() => {
+    const p = battle.player, e = battle.enemy;
+    if (!battle) return;
+
+    let logs = [];
+    if (e.stunTurns > 0) {
+      logs.push(`${e.emoji} ${e.name} оглушён и пропускает ход`);
+      e.stunTurns--;
+      logs.forEach(l => log(l));
+      endRound();
+      return;
+    }
+
+    const eLow = e.hp / e.maxHp < 0.3;
+    if (eLow && Math.random() < 0.25) {
+      const heal = Math.round(e.maxHp * 0.12);
+      e.hp = Math.min(e.maxHp, e.hp + heal);
+      animateHit("E", heal, "heal");
+      logs.push(`${e.emoji} ${e.name} восстанавливает ${heal} HP`);
+    } else {
+      basicAttack(e, p, "E", "P", logs);
+    }
+
+    logs.forEach(l => log(l));
+    updateArenaFighterDisplay("P", p); updateArenaFighterDisplay("E", e);
+
+    if (p.hp <= 0) {
+      if (p.revived && p.revivePct) {
+        p.hp = Math.round(p.maxHp * p.revivePct);
+        p.revived = false;
+        animateHit("P", p.hp, "heal");
+        log(`🪶 Феникс-слеза воскрешает тебя с ${p.hp} HP!`);
+        updateArenaFighterDisplay("P", p);
+        endRound();
+        return;
+      }
+      setTimeout(() => endBattle("enemy"), 400);
+      return;
+    }
+    endRound();
+  }, 600);
+}
+
+function endRound() {
+  if (!battle) return;
+  battle.round++;
+  logRound(battle.round);
+
+  let logs = [];
+  tickPoison(battle.player, "P", logs);
+  tickPoison(battle.enemy, "E", logs);
+  logs.forEach(l => log(l));
+  updateArenaFighterDisplay("P", battle.player);
+  updateArenaFighterDisplay("E", battle.enemy);
+
+  battle.player.defBuff = battle.player.defBuff > 0.3 ? 0 : battle.player.defBuff;
+  if (battle.enemy.hp <= 0) { setTimeout(() => endBattle("player"), 400); return; }
+  if (battle.player.hp <= 0) {
+    if (battle.player.revived && battle.player.revivePct) {
+      battle.player.hp = Math.round(battle.player.maxHp * battle.player.revivePct);
+      battle.player.revived = false;
+      log(`🪶 Феникс-слеза воскрешает тебя с ${battle.player.hp} HP!`);
+      updateArenaFighterDisplay("P", battle.player);
+    } else {
+      setTimeout(() => endBattle("enemy"), 400);
+      return;
+    }
+  }
+
+  battle.state = "player";
+  setBattleButtonsEnabled(true);
+  updateTurnIndicator();
+  log(`🎯 Твой ход.`);
+}
+
+function endBattle(winner) {
+  if (!battle) return;
+  battle.state = "over";
   battleInProgress = false;
   document.getElementById("fightRandomBtn").disabled = false;
-
-  let winner = null;
-  if (battle.player.hp <= 0 && battle.enemy.hp <= 0) winner = "draw";
-  else if (battle.enemy.hp <= 0) winner = "player";
-  else if (battle.player.hp <= 0) winner = "enemy";
-  else winner = battle.player.hp >= battle.enemy.hp ? "player" : "enemy";
+  document.getElementById("battleActions").style.display = "none";
+  setBattleButtonsEnabled(false);
+  updateTurnIndicator();
 
   const rewardBox = document.getElementById("rewardBox");
   rewardBox.style.display = "block";
 
   if (winner === "player") {
     hapticNotify("success");
-    let coinsGain = 10 + Math.floor(battle.enemy.maxHp / 10) + (battle.enemy.rarity === "legend" ? 30 : battle.enemy.rarity === "epic" ? 15 : 0);
+    const e = battle.enemy;
+    let coinsGain = 15 + Math.floor(e.maxHp / 8) + (e.rarity === "legend" ? 40 : e.rarity === "epic" ? 20 : 0);
+    const perfect = battle.player.hp >= battle.player.maxHp * 0.99;
+    if (perfect) coinsGain += 20;
     state.coins += coinsGain;
     state.wins++;
+    state.totalBattles++;
 
     let extraCreature = null;
-    if (Math.random() < 0.35) {
-      const rKey = Math.random() < 0.6 ? "rare" : (Math.random() < 0.7 ? "epic" : "legend");
-      const baseHp = 50 + Math.floor(Math.random() * 40);
-      const baseAtk = 10 + Math.floor(Math.random() * 10);
+    if (Math.random() < 0.30) {
+      const rKey = Math.random() < 0.55 ? "rare" : (Math.random() < 0.75 ? "epic" : "legend");
       const mult = RARITIES[rKey].mult;
-      const namePool = ["Феникс", "Голем", "Дракон", "Слизень", "Химера", "Дух", "Элементаль", "Кристалл"];
-      const nm = namePool[Math.floor(Math.random() * namePool.length)] + " " + Math.floor(Math.random() * 90 + 10);
-      const em = EMOJI_POOL[Math.floor(Math.random() * EMOJI_POOL.length)];
-      const ab = ABILITY_KEYS[Math.floor(Math.random() * ABILITY_KEYS.length)];
-      extraCreature = makeCreature(nm, em, Math.round(baseHp * mult), Math.round(baseAtk * mult), ab, rKey);
+      const nm = randomFrom(SHOP_CREATURE_NAMES);
+      const em = randomFrom(SHOP_EMOJIS);
+      const ab = randomFrom(ABILITY_KEYS);
+      const hp = Math.round((45 + Math.random() * 35) * mult);
+      const atk = Math.round((9 + Math.random() * 9) * mult);
+      extraCreature = makeCreature(nm, em, hp, atk, ab, rKey);
       state.inventory.push(extraCreature);
     }
 
-    rewardBox.innerHTML = `🏆 <span class="big">Победа!</span><br>+${coinsGain} 🪙 монет<br>Всего побед: ${state.wins}` +
-      (extraCreature ? `<br>🎁 Новое существо: ${extraCreature.emoji} ${escapeHtml(extraCreature.name)} (${RARITIES[extraCreature.rarity].name})` : "");
+    let extraItem = null;
+    if (Math.random() < 0.25) {
+      const ik = randomFrom(ITEM_KEYS);
+      state.items[ik] = (state.items[ik] || 0) + 1;
+      extraItem = ITEMS[ik];
+    }
+
+    rewardBox.innerHTML = `🏆 <span class="big">Победа!</span><br>+${coinsGain} 🪙 монет${perfect ? " (без потерь +20)" : ""}<br>Всего побед: ${state.wins}` +
+      (extraCreature ? `<br>🎁 Новое существо: ${extraCreature.emoji} ${escapeHtml(extraCreature.name)} (${RARITIES[extraCreature.rarity].name})` : "") +
+      (extraItem ? `<br>🎁 Предмет: ${extraItem.emoji} ${escapeHtml(extraItem.name)}` : "");
     log(`<span class="heal">🏆 Победа! +${coinsGain} монет</span>`);
     if (extraCreature) log(`🎁 Получено существо: ${extraCreature.emoji} ${extraCreature.name}`);
+    if (extraItem) log(`🎁 Получен предмет: ${extraItem.emoji} ${extraItem.name}`);
     renderAll();
   } else if (winner === "enemy") {
     hapticNotify("error");
+    state.totalBattles++;
     rewardBox.innerHTML = `💀 <span style="color:#ff3366;font-size:18px;font-weight:800">Поражение</span><br>Попробуй ещё раз или улучши бойца.`;
     log(`<span class="dmg">💀 Поражение...</span>`);
-  } else {
-    rewardBox.innerHTML = `🤝 <span class="big">Ничья</span><br>Бой равных.`;
-    log(`🤝 Ничья`);
+    save();
   }
-
-  renderCoins();
+  battle = null;
 }
 
-/* ========== RANDOM OPPONENT ========== */
+/* ========== OPPONENTS ========== */
 function generateRandomOpponent(active) {
-  const mult = 0.85 + Math.random() * 0.45;
-  const baseHp = Math.max(40, Math.round(active.maxHp * mult));
-  const baseAtk = Math.max(8, Math.round(active.atk * mult));
+  const roll = Math.random();
+  let scale;
+  if (roll < 0.25) scale = 0.6 + Math.random() * 0.2;
+  else if (roll < 0.65) scale = 0.8 + Math.random() * 0.2;
+  else if (roll < 0.9) scale = 1.0 + Math.random() * 0.15;
+  else scale = 1.15 + Math.random() * 0.15;
+
+  const baseHp = Math.max(35, Math.round(active.maxHp * scale));
+  const baseAtk = Math.max(7, Math.round(active.atk * scale));
 
   const rarityRoll = Math.random();
   let rarity = "common";
-  if (rarityRoll < 0.12) rarity = "legend";
-  else if (rarityRoll < 0.35) rarity = "epic";
-  else if (rarityRoll < 0.7) rarity = "rare";
+  if (rarityRoll < 0.05) rarity = "legend";
+  else if (rarityRoll < 0.22) rarity = "epic";
+  else if (rarityRoll < 0.55) rarity = "rare";
 
-  const namePool = ["Тёмный страж", "Алхимик-отступник", "Голем", "Демон", "Дух леса", "Кристальный зверь", "Огненный вихрь", "Ледяной титан", "Теневая химера", "Стальной дракон"];
-  const name = namePool[Math.floor(Math.random() * namePool.length)] + " " + Math.floor(Math.random() * 90 + 10);
-  const emoji = EMOJI_POOL[Math.floor(Math.random() * EMOJI_POOL.length)];
-  const ability = ABILITY_KEYS[Math.floor(Math.random() * ABILITY_KEYS.length)];
+  const name = randomFrom(SHOP_CREATURE_NAMES) + " " + Math.floor(Math.random() * 90 + 10);
+  const emoji = randomFrom(SHOP_EMOJIS);
+  const ability = randomFrom(ABILITY_KEYS);
   return { id: -1, name, emoji, maxHp: baseHp, hp: baseHp, atk: baseAtk, ability, rarity };
 }
 
@@ -962,24 +1323,17 @@ function fightRandom() {
   if (battleInProgress) return;
   const active = getCreatureById(state.activeId);
   if (!active) {
-    log("Сначала выбери активного бойца в лаборатории (долгое нажатие на карточку).");
+    log("Сначала выбери активного бойца в лаборатории (долгое нажатие).");
     return;
   }
   hapticImpact("medium");
   const enemy = generateRandomOpponent(active);
-  startBattle(active, enemy, { type: "random" });
+  startBattle(active, enemy);
 }
 
 /* ========== PVP BY CODE ========== */
 function encodeCreature(c) {
-  const obj = {
-    n: c.name,
-    e: c.emoji,
-    h: c.maxHp,
-    a: c.atk,
-    ab: c.ability,
-    r: c.rarity
-  };
+  const obj = { n: c.name, e: c.emoji, h: c.maxHp, a: c.atk, ab: c.ability, r: c.rarity };
   return btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
 }
 
@@ -1013,12 +1367,9 @@ function generateCode() {
   const box = document.getElementById("myCode");
   box.style.display = "block";
   box.textContent = code;
-  // копируем
   try {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(code).then(() => {
-        showToast("Код скопирован в буфер обмена!");
-      }).catch(() => {});
+      navigator.clipboard.writeText(code).then(() => showToast("Код скопирован!")).catch(() => {});
     } else {
       const ta = document.createElement("textarea");
       ta.value = code;
@@ -1035,23 +1386,13 @@ function generateCode() {
 function fightByCode() {
   if (battleInProgress) return;
   const active = getCreatureById(state.activeId);
-  if (!active) {
-    log("Сначала выбери активного бойца.");
-    return;
-  }
+  if (!active) { log("Сначала выбери активного бойца."); return; }
   const code = document.getElementById("enemyCode").value.trim();
-  if (!code) {
-    log("Вставь код соперника в поле ниже.");
-    return;
-  }
+  if (!code) { log("Вставь код соперника."); return; }
   const enemy = decodeCreature(code);
-  if (!enemy) {
-    log("❌ Неверный код соперника. Проверь и попробуй снова.");
-    hapticNotify("error");
-    return;
-  }
+  if (!enemy) { log("❌ Неверный код."); hapticNotify("error"); return; }
   hapticImpact("medium");
-  startBattle(active, enemy, { type: "pvp" });
+  startBattle(active, enemy);
 }
 
 /* ========== TABS ========== */
@@ -1059,31 +1400,31 @@ function switchTab(name) {
   document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
   document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
   document.getElementById("tab-" + name).classList.add("active");
-  document.getElementById("nav" + (name === "lab" ? "Lab" : "Arena")).classList.add("active");
+  const navId = name === "lab" ? "navLab" : (name === "shop" ? "navShop" : "navArena");
+  document.getElementById(navId).classList.add("active");
   if (name === "arena") renderActiveFighter();
+  if (name === "shop") { renderShopCoins(); }
 }
 
 /* ========== INIT ========== */
 function init() {
   const loaded = load();
-  if (!loaded) {
-    initNewGame();
-  }
-  // проверка целостности
+  if (!loaded) initNewGame();
   if (!Array.isArray(state.inventory)) state.inventory = [];
+  if (!state.items || typeof state.items !== "object") state.items = {};
   if (typeof state.coins !== "number") state.coins = 0;
   if (typeof state.wins !== "number") state.wins = 0;
   if (typeof state.nextId !== "number") {
     state.nextId = 1;
     state.inventory.forEach(c => { if (c.id >= state.nextId) state.nextId = c.id + 1; });
   }
-  // если activeId не существует — назначим первого
   if (state.activeId !== null && !getCreatureById(state.activeId)) {
     state.activeId = state.inventory[0] ? state.inventory[0].id : null;
   }
   if (state.activeId === null && state.inventory.length > 0) {
     state.activeId = state.inventory[0].id;
   }
+  renderShop();
   renderAll();
   save();
 }
@@ -1091,4 +1432,4 @@ function init() {
 init();
 </script>
 </body>
-</html>
+  </html>
